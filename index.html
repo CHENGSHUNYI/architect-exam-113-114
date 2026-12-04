@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>建築師國考題庫｜113・114 年</title>
+  <style>
+    :root{--ink:#18252b;--muted:#607178;--paper:#f6f4ef;--card:#fff;--line:#dce3df;--accent:#d66a42;--teal:#0e6b67;--soft:#e7f1ee}
+    *{box-sizing:border-box} body{margin:0;color:var(--ink);background:var(--paper);font-family:ui-sans-serif,system-ui,"Noto Sans TC",sans-serif;line-height:1.6}
+    .shell{max-width:1180px;margin:auto;padding:28px 24px 64px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-weight:800;letter-spacing:.08em}.badge{color:var(--teal);font-size:.9rem}
+    .hero{padding:68px 0 42px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:end}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.14em}.hero h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(2.5rem,6vw,5.5rem);line-height:1.02;margin:14px 0 20px;letter-spacing:-.04em}.hero p{color:var(--muted);font-size:1.1rem;max-width:590px}.hero-card{background:var(--ink);color:white;border-radius:24px;padding:28px;box-shadow:18px 18px 0 #d8e3de}.hero-card strong{font-size:3rem;display:block;color:#f4b28f}.hero-card span{color:#c7d7d3}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}input,select,button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:white;color:var(--ink)}input{min-width:250px;flex:1}button{cursor:pointer;font-weight:700}.btn-primary{background:var(--teal);color:white;border-color:var(--teal)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin:44px 0 18px}.section-head h2{margin:0;font-size:1.7rem}.section-head p{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:13px}.card:hover{border-color:var(--accent);transform:translateY(-2px);transition:.2s}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}.card h3{margin:0;font-size:1.2rem}.card p{margin:0;color:var(--muted)}.links{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}.link{display:inline-flex;text-decoration:none;border-radius:10px;padding:8px 12px;background:var(--soft);color:var(--teal);font-weight:700;font-size:.92rem}.link.answer{background:#fff0e8;color:#a94c2f}
+    .practice{margin-top:42px;background:#dcebea;border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px}.practice h2{margin-top:0}.question{background:white;border-radius:16px;padding:18px}.option{display:block;padding:9px;margin:7px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer}.option:hover{background:var(--soft)}#result{font-weight:800;color:var(--teal);min-height:28px}.source{margin-top:30px;color:var(--muted);font-size:.9rem}.source a{color:var(--teal)}footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+    @media(max-width:760px){.hero,.practice{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero{padding-top:42px}.hero-card{box-shadow:none}.section-head{display:block}.section-head p{margin-top:6px}}
+  </style>
+</head>
+<body><style>iframe{width:100%;height:74vh;border:none}aside{max-height:74vh;overflow:auto;background:white;padding:12px}label{display:inline-block;padding:7px}label:has(:checked){background:#afe8dc}input{min-width:0}textarea{width:100%;height:220px}.grid{grid-template-columns: 3fr 2fr}@media(max-width:800px){.grid{display:block}iframe{height:42vh}}button:disabled{opacity:.5}</style>
+<main class="shell" id="app"></main>
+<script>
+const bank={"113-建築構造與施工": "CDDBDCCDABCDCCBBADBBCCAADDDBDBBBACDDDBBDBACCDDCDCCCDDCACCBDBADACACCCABDDDDACCCDC", "113-建築環境控制": "ADCDBCBCDDCBBBCDCABBDCBCBACABAABDBADCCDA", "113-建築結構": "CCBBADDDBDABBDBABDCABDAABDADDAAADDCBDDBC", "113-營建法規與實務": "DBDCBBDCACDCDBDBABCACCBCCBCBBDBCDBDCBDDAACDBDBBCACCCDBCDDCCADDCACDBABCBCDCBDBBCB", "114-建築構造與施工": "BABCBDDBACCDDADCCDDABADBCCCCCCDCDBCACBCDBACABDDDBADDBCCDBCCACCDACBBCBDDDCDDDBABB", "114-建築環境控制": "ACDCAADADADCCDDAADCACBDCABCBBAADDCCCAAAC", "114-建築結構": "DDADACBDABDCCDBAABCDDDCDABCDBBABBABACDAA", "114-營建法規與實務": "DBADCCBCBCBDBCABCCDBBDCAABDBBABABCBBCBDBCCACBCCBCBCDDCBCBCDBDCCBCDCDABBACAABACAA"}
+
+const fix={113:[{2:'D',33:'BD'},{18:'B/D',21:'A/B'},{23:'*',29:'BD',31:'BD',58:'A'},{20:'BC',32:'BC'}],114:[{27:'BD'},{5:'AC'},{5:'BD',15:'CD',17:'*',20:'*',41:'BCD',46:'AD',49:'A/B',73:'BC'}]}
+const names=['營建法規與實務','建築結構','建築構造與施工','建築環境控制','敷地計畫與都市設計','建築計畫與設計']
+let x=JSON.parse(localStorage.archExam||'null'),timer
+function save(){localStorage.archExam=JSON.stringify(x)}
+function home(y=114){
+app.innerHTML='<div class="eyebrow">ARCHITECT / 專技高考</div><h1>建築師模擬考</h1>'+[114,113].map(v=>'<button class="'+(v==y?'btn-primary':'')+'" onclick="home('+v+')">'+v+' 年度</button>').join(' ')+'<p>選科後確認開考。前 45 分鐘限制提前交卷，計時不中斷，到時自動收卷。申論與繪圖請備妥紙筆。</p><div class="grid">'+names.map((n,i)=>'<article class="card"><h3>'+n+'</h3>'+[2,2,2,2,4,8][i]+' 小時 · '+(['80 題單選','申論及 40 題單選','80 題單選','申論及 40 題單選','申論與繪圖','設計繪圖'][i])+'<button class="btn-primary" onclick="start('+y+','+i+')">選考本科</button></article>').join('')+'</div>'}
+function start(y,i){if(confirm(y+' 年 '+names[i]+'，請依原卷注意事項作答。確定開始計時？')){x={y,i,start:Date.now(),a:{}};save();show()}}
+function show(){
+clearInterval(timer)
+let {y,i,a,done}=x,k=y+'-'+names[i],path=y+'年度/'+k+'-',ans=[...(bank[k]||'')],f=fix[y][i]||{},score=0
+let rows=ans.map((v,j)=>{
+let n=j+1,b=a[n]||'',r=f[n]||v,ok=r=='*'||!!b&&(r.includes('/')?r.split('/').includes(b):[...b].every(c=>r.includes(c)))
+if(ok)score+=ans.length==80?1.25:1.5
+return {ok,r}
+})
+let ids=['一','二','三'].slice(0,[0,2,0,3,2,1][i]).map(s=>'E'+s).concat(ans.map((_,j)=>j+1))
+let pos=x.pos||0,n=ids[pos],item=rows[n-1],src=k+'-'+n
+let pages=i==5?(y==113?5:3):i==4&&pos==1?(y==113?3:4):y==113&&(i==1&&n==30||i==3&&[20,25].includes(n))?2:1
+app.innerHTML='<h2>'+y+' 年 · '+names[i]+'</h2><div class="toolbar">'+(done?'<b>已交卷 '+(ans.length?'測驗得分 '+score+' / '+(ans.length==80?100:60):'請自行評閱')+'</b><button onclick="home('+y+')">回選科</button>'+(ans.length?'<a target="_blank" href="'+path+(fix[y][i]?'更正':'')+'答案.pdf">官方答案</a>':''):'<b id="clock"></b><button id="submitExam" onclick="finish()">交卷</button><button onclick="if(confirm(\'放棄本次作答並清除紀錄？\')){clearInterval(timer);localStorage.removeItem(\'archExam\');home('+y+')}">放棄考試</button>')+'</div><article class="card"><div class="meta"><b>'+(item?'測驗第 '+n+' 題':'申論／設計 '+n)+'</b>進度 '+(pos+1)+' / '+ids.length+'</div>'+Array.from({length:pages},(_,j)=>'<img style="width:100%" alt="題目 '+n+'" src="items/'+src+'-'+j+'.png?v=2">').join('')+(item?'<div class="links">'+[...'ABCD'].map(c=>'<button '+(done?'disabled':'')+' class="'+(a[n]==c?'btn-primary':'')+'" onclick="x.a['+n+']=\''+c+'\';save();show()">'+c+'</button>').join('')+(done?'作答 '+(a[n]||'未答')+' · '+(item.ok?'正確':'錯誤')+' · '+(item.r=='*'?'送分':'答案 '+[...item.r.replace('/','')].join(' 或 ')):'')+'</div>':'<textarea placeholder="另紙繪圖，可在此記錄本題作答" '+(done?'readonly':'')+'></textarea>')+'<div class="links"><button '+(!pos?'disabled':'')+' onclick="go('+(pos-1)+')">上一題</button><button class="btn-primary" '+(pos==ids.length-1?'disabled':'')+' onclick="go('+(pos+1)+')">下一題</button></div></article><details><summary>跳題 · 綠色為已作答</summary>'+ids.map((id,j)=>'<button class="'+(a[id]||x.notes?.[id]?'btn-primary':'')+'" onclick="go('+j+')">'+String(id).replace('E','申')+'</button>').join('')+'</details>'
+if(!item){let el=document.querySelector('textarea');x.notes??={};el.value=x.notes[n]??(pos==0?x.note||'':'');el.oninput=()=>{x.notes[n]=el.value;save()}}
+if(!done){timer=setInterval(tick,500);tick()}}
+function go(pos){x.pos=pos;save();show();window.scrollTo(0,0)}
+function tick(){let elapsed=Date.now()-x.start,s=Math.ceil(([2,2,2,2,4,8][x.i]*3600000-elapsed)/1000)
+if(s<=0)return seal()
+submitExam.disabled=elapsed<2700000
+clock.textContent='剩餘 '+new Date(s*1000).toISOString().slice(11,19)+' · 已填 '+Object.values(x.a).filter(Boolean).length+' 題'+(submitExam.disabled?' · 滿 45 分鐘可交卷':'')}
+function finish(){if(Date.now()-x.start>=2700000&&confirm('確認交卷？交卷後無法修改。'))seal()}
+function seal(){x.done=true;save();show()}
+x?show():home()
+</script></body></html>
